@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Delight Kitchen ? African Kitchen & Delivery</title>
+  <meta name="description" content="Delight Kitchen is a modern African food SaaS restaurant with premium dine-in and fast, coordinated delivery." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --sea: #347B60;
+      --sea-deep: #275a46;
+      --abstract: #ECE8E5;
+      --accent: #ffbf69;
+      --shadow: rgba(12, 31, 24, 0.2);
+      --radius-lg: 24px;
+      --radius-md: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { overflow-x: hidden; }
+    body {
+      font-family: "Outfit", sans-serif;
+      background: var(--abstract);
+      color: var(--sea);
+      line-height: 1.55;
+    }
+
+    img { display: block; width: 100%; height: auto; }
+    a { color: inherit; text-decoration: none; }
+
+    .wrap { width: min(1220px, calc(100% - 2rem)); margin: 0 auto; }
+
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 90;
+      background: color-mix(in srgb, var(--abstract) 88%, transparent);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid color-mix(in srgb, var(--sea) 20%, transparent);
+    }
+
+    .nav {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(1.35rem, 2vw, 1.8rem);
+      letter-spacing: 0.02em;
+      font-weight: 700;
+    }
+
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      min-width: max-content;
+    }
+
+    .logo-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #f9d27c, #ce8b34 55%, #8e5820 100%);
+      border: 2px solid color-mix(in srgb, var(--sea) 35%, transparent);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      display: grid;
+      place-items: center;
+      color: #fff6dd;
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      align-items: center;
+      font-size: 0.95rem;
+    }
+
+    .btn {
+      border: 0;
+      border-radius: 999px;
+      padding: 0.7rem 1.2rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: transform .2s ease, opacity .2s ease;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+
+    .btn-sea { background: var(--sea); color: var(--abstract); }
+    .btn-light { background: var(--abstract); color: var(--sea); }
+
+    .social-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      font-weight: 700;
+      border: 1px solid color-mix(in srgb, var(--sea) 25%, transparent);
+      background: white;
+      color: var(--sea);
+      padding: 0 0.9rem;
+      transition: transform .2s ease, background .2s ease;
+    }
+
+    .social-btn:hover {
+      transform: translateY(-2px);
+      background: color-mix(in srgb, var(--abstract) 30%, white);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      justify-content: flex-end;
+    }
+
+    .menu-toggle {
+      position: relative;
+    }
+
+    .dish-dropdown {
+      position: absolute;
+      top: calc(100% + 12px);
+      right: 0;
+      width: min(440px, calc(100vw - 2rem));
+      background: var(--abstract);
+      color: var(--sea);
+      border-radius: 18px;
+      border: 1px solid color-mix(in srgb, var(--sea) 18%, transparent);
+      box-shadow: 0 22px 45px rgba(0,0,0,.22);
+      padding: 1rem;
+      display: none;
+      z-index: 120;
+    }
+
+    .dish-dropdown.show { display: block; }
+
+    .dish-dropdown h4 {
+      font-size: 1.1rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .dish-list {
+      columns: 2;
+      column-gap: 1rem;
+      max-height: 320px;
+      overflow: auto;
+      padding-left: 1rem;
+    }
+
+    .dish-list li {
+      margin-bottom: 0.4rem;
+      break-inside: avoid;
+      font-size: 0.9rem;
+    }
+
+    section { padding: clamp(3.5rem, 8vw, 6rem) 0; }
+    .sea { background: var(--sea); color: var(--abstract); }
+    .light { background: var(--abstract); color: var(--sea); }
+
+    .hero {
+      margin-top: 72px;
+      padding: 0;
+      min-height: min(95vh, 920px);
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      background: var(--sea);
+      color: var(--abstract);
+    }
+
+    .cinema-grid {
+      min-height: 560px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: repeat(3, minmax(140px, 1fr));
+      gap: 4px;
+      position: relative;
+    }
+
+    .cinema-grid > div { overflow: hidden; }
+    .cinema-grid img { height: 100%; object-fit: cover; transition: transform .6s ease; }
+    .cinema-grid > div:hover img { transform: scale(1.08); }
+    .cinema-grid > div:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+    .cinema-grid > div:nth-child(2) { grid-column: span 2; }
+    .cinema-grid > div:nth-child(5) { grid-column: span 2; }
+
+    .cinema-grid::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, rgba(0,0,0,.35), transparent 45%);
+      pointer-events: none;
+    }
+
+    .hero-copy {
+      padding: clamp(2rem, 4vw, 4rem);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 1rem;
+    }
+
+    .eyebrow {
+      font-size: .8rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: color-mix(in srgb, var(--abstract) 75%, var(--accent));
+    }
+
+    h1, h2, h3, h4 { font-family: "Playfair Display", serif; line-height: 1.1; }
+    h1 { font-size: clamp(2.4rem, 5vw, 4.2rem); max-width: 11ch; }
+    .hero-copy p { opacity: .92; max-width: 44ch; font-weight: 300; }
+
+    .hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: .5rem; }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: .8rem;
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid color-mix(in srgb, var(--abstract) 25%, transparent);
+    }
+
+    .hero-stats strong { display: block; font-size: 1.4rem; color: var(--accent); }
+    .hero-stats span { font-size: .85rem; opacity: .88; }
+
+    .section-head { text-align: center; max-width: 700px; margin: 0 auto 2rem; }
+    .section-head h2 { font-size: clamp(2rem, 4vw, 3rem); margin-bottom: .6rem; }
+
+    .flip-zone {
+      perspective: 1400px;
+      min-height: 420px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .track {
+      position: relative;
+      height: 380px;
+      width: min(1050px, 100%);
+      margin-inline: auto;
+      transform: translateX(clamp(14px, 2vw, 30px));
+    }
+
+    .card {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: min(220px, 44vw);
+      height: min(320px, 64vw);
+      transform-style: preserve-3d;
+      transition: transform .7s cubic-bezier(.22,1,.36,1), opacity .4s, filter .4s;
+      cursor: pointer;
+      border-radius: var(--radius-lg);
+    }
+
+    .tilt, .inner { width: 100%; height: 100%; transform-style: preserve-3d; border-radius: inherit; }
+    .tilt { transform: rotateY(var(--ry, 0deg)); transition: transform .7s cubic-bezier(.22,1,.36,1); }
+    .inner { transition: transform .6s ease; }
+    .card.flipped .inner { transform: rotateY(180deg); }
+
+    .face {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      overflow: hidden;
+      backface-visibility: hidden;
+      border: 2px solid color-mix(in srgb, var(--accent) 35%, transparent);
+      box-shadow: 0 24px 42px rgba(0,0,0,.3);
+    }
+
+    .front img { height: 100%; object-fit: cover; }
+    .back {
+      transform: rotateY(180deg);
+      display: grid;
+      align-content: center;
+      text-align: center;
+      gap: .5rem;
+      padding: 1rem;
+      background: var(--sea-deep);
+      color: var(--abstract);
+    }
+
+    .controls { display: flex; justify-content: center; gap: .8rem; margin-top: 1rem; }
+    .controls button {
+      width: 46px; height: 46px; border-radius: 50%; border: 2px solid currentColor; background: transparent; color: inherit; font-size: 1.2rem; cursor: pointer;
+    }
+
+    .location-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      align-items: stretch;
+    }
+
+    .location-card {
+      background: white;
+      border-radius: var(--radius-lg);
+      padding: 1.2rem;
+      box-shadow: 0 12px 30px var(--shadow);
+      border: 1px solid color-mix(in srgb, var(--sea) 14%, transparent);
+    }
+
+    .location-card p { margin-top: 0.7rem; }
+
+    .map-embed {
+      width: 100%;
+      min-height: 280px;
+      border: 0;
+      border-radius: var(--radius-lg);
+      box-shadow: 0 12px 30px var(--shadow);
+    }
+
+    .menu-tools {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: .65rem;
+      margin: 1rem 0 1.4rem;
+    }
+
+    .chip {
+      border: 1px solid color-mix(in srgb, var(--sea) 20%, transparent);
+      color: var(--sea);
+      background: white;
+      border-radius: 999px;
+      padding: .45rem .95rem;
+      cursor: pointer;
+      font-weight: 500;
+    }
+
+    .chip.active { background: var(--sea); color: var(--abstract); }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+
+    .dish {
+      background: white;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: 0 10px 26px var(--shadow);
+      transition: transform .25s ease;
+    }
+
+    .dish.hide { display: none; }
+    .dish:hover { transform: translateY(-4px); }
+    .dish img { height: 170px; object-fit: cover; }
+
+    .dish-info { padding: .9rem .95rem 1rem; }
+    .dish-title { font-weight: 600; display: flex; justify-content: space-between; gap: .5rem; }
+    .dish small { opacity: .8; }
+
+    .util-grid {
+      display: grid;
+      gap: 1rem;
+      grid-template-columns: 1.2fr 1fr;
+    }
+
+    .card-box {
+      border-radius: var(--radius-lg);
+      padding: 1.2rem;
+      background: color-mix(in srgb, var(--abstract) 10%, var(--sea));
+      border: 1px solid color-mix(in srgb, var(--abstract) 20%, transparent);
+    }
+
+    .light .card-box {
+      background: white;
+      border: 1px solid color-mix(in srgb, var(--sea) 12%, transparent);
+      box-shadow: 0 12px 30px var(--shadow);
+    }
+
+    .estimate label { display: block; margin-bottom: .45rem; font-size: .9rem; }
+    .estimate input, .estimate select {
+      width: 100%;
+      border-radius: 12px;
+      border: 1px solid color-mix(in srgb, var(--sea) 20%, transparent);
+      padding: .65rem .75rem;
+      margin-bottom: .8rem;
+      font: inherit;
+    }
+
+    .result {
+      margin-top: .4rem;
+      background: color-mix(in srgb, var(--sea) 82%, transparent);
+      color: var(--abstract);
+      border-radius: 14px;
+      padding: .75rem .9rem;
+      display: grid;
+      gap: .3rem;
+      font-size: .9rem;
+    }
+
+    .track-bar {
+      height: 8px;
+      background: color-mix(in srgb, var(--abstract) 22%, transparent);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: .7rem 0;
+    }
+
+    .track-fill { height: 100%; width: 0%; background: var(--accent); transition: width .6s ease; }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(0,0,0,.8);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .lightbox.show { display: flex; }
+    .lightbox img { max-width: min(1000px, 95vw); max-height: 88vh; border-radius: 14px; }
+
+    .call-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 220;
+      background: rgba(0, 0, 0, 0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .call-modal.show { display: flex; }
+
+    .call-panel {
+      width: min(420px, 100%);
+      border-radius: 18px;
+      background: var(--abstract);
+      color: var(--sea);
+      padding: 1.2rem;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.28);
+      border: 1px solid color-mix(in srgb, var(--sea) 20%, transparent);
+    }
+
+    .call-actions {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      margin-top: 1rem;
+    }
+
+    footer {
+      background: var(--sea);
+      color: var(--abstract);
+      padding: 2.2rem 0;
+    }
+
+    .foot { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+
+    .footer-socials {
+      display: flex;
+      gap: 0.55rem;
+      margin-top: 0.7rem;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 980px) {
+      .hero { grid-template-columns: 1fr; }
+      .util-grid { grid-template-columns: 1fr; }
+      .location-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 760px) {
+      .nav { flex-wrap: wrap; padding: .7rem 0; }
+      .nav-links { width: 100%; justify-content: center; font-size: .86rem; }
+      .nav-actions { width: 100%; justify-content: center; }
+      .hero-stats { grid-template-columns: repeat(2, 1fr); }
+      .dish-dropdown { left: 0; right: 0; margin: 0 auto; }
+      .dish-list { columns: 1; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand-wrap" href="#">
+        <span class="logo-mark" aria-hidden="true">DK</span>
+        <span class="brand">Delight Kitchen</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#carousel">Dishes</a></li>
+        <li><a href="#location">Location</a></li>
+        <li><a href="#menu">Smart menu</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a class="social-btn" href="https://www.facebook.com/profile.php?id=61575929126098" target="_blank" rel="noopener noreferrer" aria-label="Facebook">f</a>
+        <a class="social-btn" href="https://www.instagram.com/huzzytrends?igsh=OW80YXRnYno1dTdn" target="_blank" rel="noopener noreferrer" aria-label="Instagram">ig</a>
+        <a href="https://whatsapp.com/dl/" class="btn btn-sea" target="_blank" rel="noopener noreferrer">Delivery</a>
+        <a href="https://whatsapp.com/dl/" class="btn btn-sea" target="_blank" rel="noopener noreferrer">Order</a>
+        <a href="https://whatsapp.com/dl/" class="btn btn-sea" target="_blank" rel="noopener noreferrer">Contact</a>
+        <button id="callBtn" class="btn btn-light" type="button">Call</button>
+        <div class="menu-toggle">
+          <button id="menuBtn" class="btn btn-light" type="button" aria-expanded="false">Menu</button>
+          <div id="dishDropdown" class="dish-dropdown" role="menu" aria-label="Nigerian dishes">
+            <h4>Nigerian Local Dishes (30+)</h4>
+            <ol class="dish-list">
+              <li>Jollof Rice</li><li>Fried Rice</li><li>Ofada Rice and Ayamase</li><li>Coconut Rice</li><li>Native Rice</li>
+              <li>Egusi Soup</li><li>Ogbono Soup</li><li>Oha Soup</li><li>Bitterleaf Soup</li><li>Okra Soup</li>
+              <li>Edikang Ikong</li><li>Afang Soup</li><li>White Soup (Ofe Nsala)</li><li>Banga Soup</li><li>Fisherman Soup</li>
+              <li>Efo Riro</li><li>Gbegiri and Ewedu</li><li>Ila Alasepo</li><li>Yam Porridge (Asaro)</li><li>Beans Porridge</li>
+              <li>Moi Moi</li><li>Akara</li><li>Pounded Yam and Soup</li><li>Amala and Ewedu</li><li>Semovita and Soup</li>
+              <li>Suya</li><li>Asun</li><li>Pepper Soup</li><li>Nkwobi</li><li>Isi Ewu</li>
+              <li>Kilishi</li><li>Abacha (African Salad)</li><li>Ukwa</li><li>Ewa Agoyin</li><li>Boiled Yam and Egg Sauce</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="call-modal" id="callModal" aria-hidden="true">
+    <div class="call-panel">
+      <h3>Call Delight Kitchen</h3>
+      <p style="margin-top: 0.5rem;">Phone number: <strong>08126237116</strong></p>
+      <div class="call-actions">
+        <a class="btn btn-sea" href="tel:08126237116">Call now</a>
+        <button id="closeCallModal" class="btn btn-light" type="button">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <section class="hero">
+    <div class="cinema-grid" aria-hidden="true">
+      <div><img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=1200&q=80" alt="" /></div>
+      <div><img src="https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=800&q=80" alt="" /></div>
+      <div><img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=80" alt="" /></div>
+      <div><img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=80" alt="" /></div>
+      <div><img src="https://images.unsplash.com/photo-1604329760661-e71dc79f8c7b?auto=format&fit=crop&w=1200&q=80" alt="" /></div>
+      <div><img src="https://images.unsplash.com/photo-1563379926898-05f4575a45d8?auto=format&fit=crop&w=900&q=80" alt="" /></div>
+      <div><img src="https://images.unsplash.com/photo-1627308595229-7830a5c91f9f?auto=format&fit=crop&w=900&q=80" alt="" /></div>
+    </div>
+
+    <div class="hero-copy">
+      <p class="eyebrow">African Restaurant ? SaaS Ordering ? Reliable Delivery</p>
+      <h1>Delight Kitchen, now more cinematic, bold, and memorable.</h1>
+      <p>From smoky suya and rich jollof to modern plant-forward plates, Delight Kitchen blends artisan recipes with a delivery system built for speed and consistency.</p>
+      <div class="hero-actions">
+        <a href="https://whatsapp.com/dl/" class="btn btn-light" target="_blank" rel="noopener noreferrer">Start order</a>
+        <a href="#menu" class="btn" style="background: transparent; border: 2px solid color-mix(in srgb, var(--abstract) 45%, transparent); color: var(--abstract);">Explore menu</a>
+      </div>
+      <div class="hero-stats">
+        <div><strong>25 mins</strong><span>Average delivery ETA</span></div>
+        <div><strong>4.9/5</strong><span>Customer satisfaction</span></div>
+        <div><strong>30+</strong><span>African dishes available</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sea" id="carousel">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Moving Flip Card Carousel</h2>
+        <p>Cards auto-rotate every 4 seconds. Click a card to flip and view dish details.</p>
+      </div>
+      <div class="flip-zone">
+        <div class="track" id="track"></div>
+      </div>
+      <div class="controls">
+        <button id="prev" aria-label="Previous dish">&#8249;</button>
+        <button id="next" aria-label="Next dish">&#8250;</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="light" id="location">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Delight Kitchen Location</h2>
+        <p>Visit us at our Abuja branch and reach us quickly using the contact line below.</p>
+      </div>
+      <div class="location-grid">
+        <div class="location-card">
+          <h3 style="font-size: 1.7rem;">Delight Kitchen</h3>
+          <p><strong>Address:</strong> Housing Complex, River Park Estate, Lugbe, Abuja.</p>
+          <p><strong>Phone:</strong> 08126237116</p>
+          <a href="tel:08126237116" class="btn btn-sea" style="margin-top: 0.9rem;">Call now</a>
+        </div>
+        <iframe
+          class="map-embed"
+          title="Delight Kitchen map location"
+          src="https://www.google.com/maps?q=Housing%20Complex%2C%20River%20Park%20Estate%20Lugbe%20Abuja&output=embed"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          allowfullscreen>
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+  <section class="sea" id="menu">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Interactive Menu Filtering</h2>
+        <p>Filter by dish type and quickly compare options.</p>
+      </div>
+
+      <div class="menu-tools" id="filterChips">
+        <button class="chip active" data-filter="all">All</button>
+        <button class="chip" data-filter="rice">Rice</button>
+        <button class="chip" data-filter="grill">Grill</button>
+        <button class="chip" data-filter="soup">Soup</button>
+        <button class="chip" data-filter="vegan">Vegan</button>
+      </div>
+
+      <div class="menu-grid" id="menuGrid">
+        <article class="dish" data-cat="rice"><img src="https://images.unsplash.com/photo-1596797038530-2c107229654b?auto=format&fit=crop&w=700&q=80" alt="Pilaf" /><div class="dish-info"><div class="dish-title"><span>Pilaf Feast</span><span>$17</span></div><small>Fragrant rice ? grilled vegetables</small></div></article>
+        <article class="dish" data-cat="rice"><img src="https://images.unsplash.com/photo-1604329760661-e71dc79f8c7b?auto=format&fit=crop&w=700&q=80" alt="Jollof" /><div class="dish-info"><div class="dish-title"><span>Jollof Prime</span><span>$19</span></div><small>Jollof rice ? plantain ? herb slaw</small></div></article>
+        <article class="dish" data-cat="grill"><img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=700&q=80" alt="Suya" /><div class="dish-info"><div class="dish-title"><span>Suya Skewer Set</span><span>$21</span></div><small>Yaji-spiced beef skewers</small></div></article>
+        <article class="dish" data-cat="soup"><img src="https://images.unsplash.com/photo-1511690743698-d9d85f2fbf38?auto=format&fit=crop&w=700&q=80" alt="Soup" /><div class="dish-info"><div class="dish-title"><span>Pepper Soup</span><span>$15</span></div><small>Light broth ? aromatic spice</small></div></article>
+        <article class="dish" data-cat="vegan"><img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=700&q=80" alt="Vegan" /><div class="dish-info"><div class="dish-title"><span>Garden Egusi</span><span>$16</span></div><small>Melon seed base ? greens</small></div></article>
+        <article class="dish" data-cat="grill"><img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=700&q=80" alt="Grilled fish" /><div class="dish-info"><div class="dish-title"><span>Coastal Catch</span><span>$24</span></div><small>Grilled fish ? lime pepper glaze</small></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="light" id="delivery">
+    <div class="wrap util-grid">
+      <div class="card-box">
+        <h3 style="font-size: 1.9rem; margin-bottom: .65rem;">Smart Delivery Estimator</h3>
+        <p style="margin-bottom: 1rem;">Added functionality: calculate ETA and delivery fee based on distance and urgency.</p>
+
+        <form class="estimate" id="estimateForm">
+          <label for="distance">Distance (km)</label>
+          <input id="distance" type="range" min="1" max="25" value="6" />
+
+          <label for="priority">Delivery speed</label>
+          <select id="priority">
+            <option value="normal">Normal</option>
+            <option value="express">Express (+$3)</option>
+          </select>
+
+          <div class="result">
+            <div>Estimated fee: <strong id="feeText">$4.50</strong></div>
+            <div>Estimated time: <strong id="etaText">24 mins</strong></div>
+            <div class="track-bar"><div class="track-fill" id="progressFill"></div></div>
+            <div id="routeText">Rider route readiness: 41%</div>
+          </div>
+        </form>
+      </div>
+
+      <div class="card-box" id="order">
+        <h3 style="font-size: 1.7rem; margin-bottom: .65rem;">Delight Kitchen SaaS Layer</h3>
+        <p style="opacity: .95;">Centralized ordering for households and offices, with invoice consolidation, route optimization and repeat-order memory.</p>
+        <ul style="margin-top: 1rem; padding-left: 1rem; line-height: 1.8;">
+          <li>Team meal wallet and monthly billing</li>
+          <li>Role-based ordering (admin, employee, guest)</li>
+          <li>Schedule ahead for events and lunch rush</li>
+          <li>Order history with one-click re-order</li>
+        </ul>
+        <button class="btn btn-sea" style="margin-top: 1rem;">Book SaaS demo</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap foot">
+      <div>
+        <h4 style="font-size: 1.3rem; margin-bottom: .4rem;">Delight Kitchen</h4>
+        <p>Modern African kitchen with cinematic design and premium delivery flow.</p>
+      </div>
+      <div>
+        <div class="footer-socials">
+          <a class="social-btn" href="https://www.facebook.com/profile.php?id=61575929126098" target="_blank" rel="noopener noreferrer" aria-label="Facebook">Facebook</a>
+          <a class="social-btn" href="https://www.instagram.com/huzzytrends?igsh=OW80YXRnYno1dTdn" target="_blank" rel="noopener noreferrer" aria-label="Instagram">Instagram</a>
+          <a class="btn btn-light" href="https://whatsapp.com/dl/" target="_blank" rel="noopener noreferrer">Delivery</a>
+          <a class="btn btn-light" href="https://whatsapp.com/dl/" target="_blank" rel="noopener noreferrer">Order</a>
+        </div>
+        <div style="align-self: end; opacity: .9; margin-top: 0.7rem;">&copy; <span id="year"></span> Delight Kitchen</div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const dishes = [
+      { title: "Jollof Royale", desc: "Smoked tomato rice with plantain.", img: "https://images.unsplash.com/photo-1604329760661-e71dc79f8c7b?auto=format&fit=crop&w=700&q=80" },
+      { title: "Suya Heat", desc: "Flame grilled skewers with yaji.", img: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=700&q=80" },
+      { title: "Egusi Bowl", desc: "Silky melon seed stew and greens.", img: "https://images.unsplash.com/photo-1563379926898-05f4575a45d8?auto=format&fit=crop&w=700&q=80" },
+      { title: "Pepper Soup", desc: "Light hot broth and herbs.", img: "https://images.unsplash.com/photo-1511690743698-d9d85f2fbf38?auto=format&fit=crop&w=700&q=80" },
+      { title: "Pilaf Gold", desc: "Perfumed rice with roots and fish.", img: "https://images.unsplash.com/photo-1596797038530-2c107229654b?auto=format&fit=crop&w=700&q=80" },
+      { title: "Coastal Catch", desc: "Charred fish and citrus glaze.", img: "https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=700&q=80" }
+    ];
+
+    const track = document.getElementById("track");
+    let center = 0;
+    let timer;
+
+    function renderCards() {
+      const n = dishes.length;
+      const cardWidth = Math.min(220, window.innerWidth * 0.44);
+      const gap = cardWidth * 0.48;
+
+      dishes.forEach((dish, i) => {
+        let node = track.querySelector('[data-i="' + i + '"]');
+        if (!node) {
+          node = document.createElement("div");
+          node.className = "card";
+          node.dataset.i = i;
+          node.tabIndex = 0;
+          node.innerHTML =
+            '<div class="tilt"><div class="inner">' +
+            '<div class="face front"><img src="' + dish.img + '" alt="' + dish.title + '" /></div>' +
+            '<div class="face back"><h3>' + dish.title + '</h3><p>' + dish.desc + '</p></div>' +
+            '</div></div>';
+
+          node.addEventListener("click", () => node.classList.toggle("flipped"));
+          node.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              node.classList.toggle("flipped");
+            }
+          });
+          track.appendChild(node);
+        }
+
+        let rel = i - center;
+        if (rel > n / 2) rel -= n;
+        if (rel < -n / 2) rel += n;
+
+        const abs = Math.abs(rel);
+        const scale = rel === 0 ? 1.1 : Math.max(0.74, 1 - abs * 0.1);
+        const x = rel * gap;
+        const z = rel === 0 ? 70 : 40 - abs * 12;
+        const ry = rel * -13;
+
+        node.style.transform = `translate(-50%, -50%) translateX(${x}px) translateZ(${z}px) scale(${scale})`;
+        node.style.setProperty("--ry", `${ry}deg`);
+        node.style.opacity = abs > 3 ? "0" : String(1 - abs * 0.08);
+        node.style.zIndex = String(90 - abs);
+        node.style.filter = rel === 0 ? "brightness(1.05)" : `brightness(${0.9 - abs * 0.05})`;
+      });
+    }
+
+    function move(step) {
+      center = (center + step + dishes.length) % dishes.length;
+      renderCards();
+      track.querySelectorAll(".card").forEach((el) => el.classList.remove("flipped"));
+    }
+
+    function autoplay() {
+      clearInterval(timer);
+      timer = setInterval(() => move(1), 4000);
+    }
+
+    document.getElementById("prev").addEventListener("click", () => { move(-1); autoplay(); });
+    document.getElementById("next").addEventListener("click", () => { move(1); autoplay(); });
+    window.addEventListener("resize", renderCards);
+    renderCards();
+    autoplay();
+
+    const chips = document.querySelectorAll(".chip");
+    const dishCards = document.querySelectorAll(".dish");
+
+    chips.forEach((chip) => {
+      chip.addEventListener("click", () => {
+        chips.forEach((c) => c.classList.remove("active"));
+        chip.classList.add("active");
+        const filter = chip.dataset.filter;
+
+        dishCards.forEach((card) => {
+          const show = filter === "all" || card.dataset.cat === filter;
+          card.classList.toggle("hide", !show);
+        });
+      });
+    });
+
+    const distance = document.getElementById("distance");
+    const priority = document.getElementById("priority");
+    const feeText = document.getElementById("feeText");
+    const etaText = document.getElementById("etaText");
+    const progressFill = document.getElementById("progressFill");
+    const routeText = document.getElementById("routeText");
+    const menuBtn = document.getElementById("menuBtn");
+    const dishDropdown = document.getElementById("dishDropdown");
+    const callBtn = document.getElementById("callBtn");
+    const callModal = document.getElementById("callModal");
+    const closeCallModal = document.getElementById("closeCallModal");
+
+    function updateEstimator() {
+      const km = Number(distance.value);
+      const express = priority.value === "express";
+      const fee = (2.4 + km * 0.35 + (express ? 3 : 0)).toFixed(2);
+      const eta = Math.max(16, Math.round(14 + km * 1.7 - (express ? 5 : 0)));
+      const readiness = Math.min(98, Math.round(28 + km * 2.2 + (express ? 8 : 0)));
+
+      feeText.textContent = `$${fee}`;
+      etaText.textContent = `${eta} mins`;
+      progressFill.style.width = `${readiness}%`;
+      routeText.textContent = `Rider route readiness: ${readiness}%`;
+    }
+
+    distance.addEventListener("input", updateEstimator);
+    priority.addEventListener("change", updateEstimator);
+    updateEstimator();
+
+    menuBtn.addEventListener("click", () => {
+      const opened = dishDropdown.classList.toggle("show");
+      menuBtn.setAttribute("aria-expanded", String(opened));
+    });
+
+    document.addEventListener("click", (event) => {
+      if (!event.target.closest(".menu-toggle")) {
+        dishDropdown.classList.remove("show");
+        menuBtn.setAttribute("aria-expanded", "false");
+      }
+    });
+
+    callBtn.addEventListener("click", () => {
+      callModal.classList.add("show");
+      callModal.setAttribute("aria-hidden", "false");
+    });
+
+    closeCallModal.addEventListener("click", () => {
+      callModal.classList.remove("show");
+      callModal.setAttribute("aria-hidden", "true");
+    });
+
+    callModal.addEventListener("click", (event) => {
+      if (event.target === callModal) {
+        callModal.classList.remove("show");
+        callModal.setAttribute("aria-hidden", "true");
+      }
+    });
+  </script>
+</body>
+</html>
